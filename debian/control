@@ -1,0 +1,15 @@
+Source: usb-filter-dkms
+Section: kernel
+Priority: optional
+Maintainer: USB Filter Maintainer <maintainer@example.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: usb-filter-dkms
+Architecture: all
+Depends: dkms (>= 2.1.0.0), ${misc:Depends}
+Description: USB filter kernel module (DKMS)
+ USB bus match hook with blacklist and UEFI persistence, shipped as a DKMS package.
+ This package installs the source into /usr/src and registers with DKMS so the
+ module is automatically built for installed kernels and on kernel upgrades.

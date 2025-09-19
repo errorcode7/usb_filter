@@ -1,0 +1,5 @@
+usb-filter-dkms (0.1.0) unstable; urgency=medium
+
+  * Initial release of usb-filter DKMS package.
+
+ -- USB Filter Maintainer <maintainer@example.com>  Wed, 27 Aug 2025 12:00:00 +0000

@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+
+export DH_VERBOSE = 1
+
+PACKAGE = usb-filter-dkms
+VERSION = 0.1.0
+SRC_DST = debian/$(PACKAGE)/usr/src/usb-filter-$(VERSION)
+
+%:
+	dh $@ --with dkms
+
+override_dh_auto_build:
+	# no build at source stage for DKMS
+	dh_auto_build
+
+override_dh_auto_install:
+	# Install sources into /usr/src for DKMS
+	install -d $(SRC_DST)
+	# Copy kernel module sources, excluding build artifacts
+	cp Makefile $(SRC_DST)/
+	# Copy src directory excluding build artifacts
+	rsync -av --exclude="*.o" --exclude="*.ko" --exclude="*.mod" --exclude="*.mod.c" --exclude="*.mod.o" --exclude="Module.symvers" --exclude="modules.order" --exclude=".*.o.cmd" --exclude=".*.o.d" --exclude=".tmp_versions" src/ $(SRC_DST)/src/
+	# DKMS metadata
+	install -m 0644 dkms.conf $(SRC_DST)/

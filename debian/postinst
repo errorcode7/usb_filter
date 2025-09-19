@@ -1,0 +1,46 @@
+#!/bin/sh
+set -e
+
+PACKAGE="usb-filter"
+VERSION="0.1.0"
+
+case "$1" in
+  configure)
+    if command -v dkms >/dev/null 2>&1; then
+      echo "Installing DKMS module $PACKAGE version $VERSION..."
+      
+      # Remove existing installation if any
+      dkms remove -m "$PACKAGE" -v "$VERSION" --all 2>/dev/null || true
+      
+      # Add the module
+      if dkms add -m "$PACKAGE" -v "$VERSION"; then
+        echo "DKMS module added successfully"
+        
+        # Build the module
+        if dkms build -m "$PACKAGE" -v "$VERSION"; then
+          echo "DKMS module built successfully"
+          
+          # Install the module
+          if dkms install -m "$PACKAGE" -v "$VERSION" --force; then
+            echo "DKMS module installed successfully"
+          else
+            echo "Failed to install DKMS module"
+            exit 1
+          fi
+        else
+          echo "Failed to build DKMS module"
+          exit 1
+        fi
+      else
+        echo "Failed to add DKMS module"
+        exit 1
+      fi
+    else
+      echo "DKMS not found, skipping DKMS installation"
+    fi
+  ;;
+ esac
+
+#DEBHELPER#
+
+exit 0
